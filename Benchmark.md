@@ -1,4 +1,3 @@
-## Towards reproducible research...
 
 > pyLIDAR-SLAM is a research project. One of its goal is to compare and benchmark different algorithms on a variety of datasets. 
 
