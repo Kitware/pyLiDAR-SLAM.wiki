@@ -1,6 +1,3 @@
-## DATASETS
-
-
 >PyLIDAR-SLAM integrates the following LiDAR Datasets:
 > - [KITTI](#kitti)
 > - [Ford-Campus](#ford_campus)
