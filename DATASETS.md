@@ -40,6 +40,7 @@ The LiDAR sensor capturing the environment is a rotating 64 LiDAR Channel.
 
 > /!\ The frame are corrected using pose obtained from a Visual-SLAM, and is thus not the raw data obtained from the sensor. 
 
+![KITTI](data/kitti.png)
 ### Installation Instructions
 
  - Download the lidar frames of the odometry benchmark (at this [download link](http://www.cvlibs.net/download.php?file=data_odometry_velodyne.zip) (~80GB))
@@ -131,6 +132,7 @@ python run.py dataset=ford_campus
 
 NCLT contains multiple sequences of the same environment captured with multiple sensors including a HDL-32 mounted on a segway and accurate GPS groundtruth.
 
+![NCLT](data/nclt.png)
 #### Installation instructions
 The data for each sequences can be downloaded on the dataset main page [NCLT](http://robots.engin.umich.edu/nclt/).
 
@@ -171,6 +173,8 @@ python run.py dataset=nclt
 
 Contains long sequences of a college campus acquired with a Ouster LiDAR sensor with 64 channels, mounted on a handheld acquisition platform.
 The dataset has accurate ground truth acquired by registration of ouster scan on a precise 3D map acquired with a survey-grade laser scanner. 
+
+![NCD](data/ncd.png)
 
 #### Installation instruction
 
