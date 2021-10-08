@@ -33,11 +33,15 @@ python run.py -m dataset=kitti num_workers=4 device=cuda:0 slam/odometry/local_m
 
 > The above command will iteratively launch the 3 * 3 * 3 * 3 = 81 different executions on the grid of parameters defined.
 > This will generate a lot of files and directories. So you can use `build_benchmark_md.py` to aggregate results.
-### KITTI
+
+> The benchmark are a work in progress, below are the link in the documentation for current benchmarks:
+
+> [KITTI](https://github.com/Kitware/pyLiDAR-SLAM/wiki/Benchmark:-KITTI)
+> [Newer College Dataset](https://github.com/Kitware/pyLiDAR-SLAM/wiki/Benchmark:-Newer-College-Dataset-Benchmark)
 
 > A benchmark of the methods implemented in **pyLIDAR-SLAM** evaluated on *KITTI* can be found at [kitti_benchmark.md](results/KITTI/kitti_benchmark.md).
 
-#### Newer Handheld College Dataset
+### Newer Handheld College Dataset
 
 > The benchmark is still in construction and can be found at [nhcd_kbenchmark.md](results/NHCD/nhcd_benchmark.md). 
 
