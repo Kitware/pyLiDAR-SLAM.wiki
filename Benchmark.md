@@ -36,15 +36,8 @@ python run.py -m dataset=kitti num_workers=4 device=cuda:0 slam/odometry/local_m
 
 > The benchmark are a work in progress, below are the link in the documentation for current benchmarks:
 
-> [KITTI](https://github.com/Kitware/pyLiDAR-SLAM/wiki/Benchmark:-KITTI)
-> [Newer College Dataset](https://github.com/Kitware/pyLiDAR-SLAM/wiki/Benchmark:-Newer-College-Dataset-Benchmark)
-
-> A benchmark of the methods implemented in **pyLIDAR-SLAM** evaluated on *KITTI* can be found at [kitti_benchmark.md](results/KITTI/kitti_benchmark.md).
-
-### Newer Handheld College Dataset
-
-> The benchmark is still in construction and can be found at [nhcd_kbenchmark.md](results/NHCD/nhcd_benchmark.md). 
-
+- [KITTI](https://github.com/Kitware/pyLiDAR-SLAM/wiki/Benchmark:-KITTI)
+- [Newer College Dataset](https://github.com/Kitware/pyLiDAR-SLAM/wiki/Benchmark:-Newer-College-Dataset-Benchmark)
 
 #### TODOs
 - [x] KITTI
