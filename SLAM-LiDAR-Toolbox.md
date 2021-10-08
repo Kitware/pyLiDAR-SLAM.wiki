@@ -1,4 +1,3 @@
-# SLAM LiDAR Toolbox
 
 ![Main Architecture](data/project_structure.png)
 
