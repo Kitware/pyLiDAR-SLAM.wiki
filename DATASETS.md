@@ -275,6 +275,8 @@ python3 run.py /
 
 ## <a name="CT_ICP">CT-ICP Datasets</a> 
 
+![KITTI_CARLA](data/kitti_carla.png)
+
 >In our work [`CT-ICP`](https://github.com/jedeschaud/ct_icp) we made publically available multiple datasets with as convenient PLY file formats. 
 >
 > We make these datasets with **pyLiDAR-SLAM**. Follow the download instructions of the project's main page, and to use CT-ICP with pyLiDAR-SLAM see below:
@@ -287,5 +289,6 @@ python3 run.py /
    dataset.train_sequences=[Town01]
       ...
 ```
+
 > **Note:** You need to install `pyct_icp` to run this module. See [INSTALLATION](https://github.com/Kitware/pyLiDAR-SLAM/wiki/INSTALLATION) for more details.
 
