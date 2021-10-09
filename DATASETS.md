@@ -1,8 +1,11 @@
 >PyLIDAR-SLAM integrates the following LiDAR Datasets:
 > - [KITTI](#kitti)
+> - [KITTI-360](#kitti_360)
 > - [Ford-Campus](#ford_campus)
 > - [NCLT](#nclt)
 > - [Newest Handheld College Dataset](#NHCD)
+> - [Individual Rosbags](#ROSBAG)
+> - [CT-ICP Datasets](#CT-ICP)
 >
 >The following describes for each dataset the installation instructions, how to adapt the configurations, and how to run
 the SLAM on these Datasets. 
@@ -16,6 +19,7 @@ the SLAM on these Datasets.
 > The hydra dataset config files are:
   - [ford_campus.yaml](https://github.com/Kitware/pyLiDAR-SLAM/tree/master/config/dataset/ford_campus.yaml)
   - [kitti.yaml](https://github.com/Kitware/pyLiDAR-SLAM/tree/master/config/dataset/config/dataset/kitti.yaml)
+  - [kitti_360.yaml](https://github.com/Kitware/pyLiDAR-SLAM/tree/master/config/dataset/config/dataset/kitti.yaml)
   - [nclt.yaml](https://github.com/Kitware/pyLiDAR-SLAM/tree/master/config/dataset/nclt.yaml)
   - [nhcd.yaml](https://github.com/Kitware/pyLiDAR-SLAM/tree/master/config/dataset/nhcd.yaml)
   
@@ -77,16 +81,55 @@ Before calling `run.py` or `train.py`, the following environment variables must 
 For example, to run the ICP odometry on KITTI:
 ```bash
 # Set up the following required environment variables
-JOB_NAME=kitti_F2M                                          
-DATASET=KITTI                                              
 KITTI_ODOM_ROOT=<path-to-kitti-odometry-root-directory>     
 
 # Run the script
-python run.py dataset=kitti
+python run.py dataset=kitti ... (other parameters)
 ```
 
 #### See [kitti_dataset.py](../slam/dataset/kitti_dataset.py) for more details.
 
+##  <a name="kitti_360">KITTI-360 Benchmark</a>
+
+Following the KITTI dataset, the same team introduced [KITTI-360](http://www.cvlibs.net/datasets/kitti-360/index.php) with much longer sequences and motion which is not corrected (by opposition to the KITTI benchmark).  
+
+### Installation Instructions
+Similarly to KITTI:
+
+ - Download the lidar frames from the main page [KITTI-360](http://www.cvlibs.net/datasets/kitti-360/index.php)
+ - Extract the archives to the root directory
+ 
+The layout of KITTI-360's data on disk must be as follows:
+```bash
+├─ <KITTI_360_ROOT>    
+        ├─ data_3d_raw        # The ground truth files
+            ├─ 2013_05_28_drive_0000_sync
+               ├─ velodyne_points
+                  ├─ timestamps.txt
+                  ├─ data
+                     ├─ 0000000000.bin
+                     ├─ 0000000001.bin
+                     ├─ ...
+            ...
+        ├─ data_poses        # The ground truth files
+            ├─ 2013_05_28_drive_0000_sync
+               ├─ poses.txt
+               ├─ cam0_to_world.txt
+
+```
+#### Configuration setup
+
+Before calling `run.py` or `train.py`, the following environment variables must be set:
+> `KITTI_360_ROOT`: points to the root dataset as defined above.
+
+For example, to run the ICP odometry on KITTI-360:
+```bash
+# Set up the following required environment variables
+KITTI_360_ROOT=<path-to-kitti-360-root-directory>     
+
+# Run the script
+python run.py dataset=kitti_360 ... (other parameters)
+```
 
 ## <a name="ford_campus">Ford Campus</a>
 
@@ -118,8 +161,6 @@ Example running the ICP odometry on Ford Campus:
 
 ```bash
 # Set up the following required environment variables
-JOB_NAME=ford_campus_F2M   # required by run.py to define the output path                                       
-DATASET=FORD_CAMPUS        # required by run.py to define the output path                                     
 FORD_ROOT=<path-to-ford-campus-root-directory>     
 
 # Run the script
@@ -159,12 +200,10 @@ Before calling `run.py` or `train.py`, the following environment variables must 
 Example running the ICP odometry on NCLT:
 ```bash
 # Set up the following required environment variables
-JOB_NAME=nclt_F2M                                          
-DATASET=NCLT                                              
 NCLT_ROOT=<path-to-ford-campus-root-directory>     
 
 # Run the script
-python run.py dataset=nclt
+python run.py dataset=nclt ...
 ```
 
 #### See [nclt_dataset.py](https://github.com/Kitware/pyLiDAR-SLAM/tree/master/slam/dataset/nclt_dataset.py) for more details.
@@ -202,15 +241,51 @@ Before calling `run.py` or `train.py`, the following environment variables must 
 Example running the ICP odometry on the Newer Handheld College Dataset:
 ```bash
 # Set up the following required environment variables
-export JOB_NAME=nhcd_F2M                                          
-export DATASET=NHCD                                              
 export NHCD_ROOT=<path-to-ford-campus-root-directory>     
 
 # Run the script
 python run.py dataset=nhcd
 ```
-
-
 #### See [nhcd_dataset.py](../slam/dataset/nhcd_dataset.py) for more details.
 
 [repo]: https://github.com/Kitware/pyLiDAR-SLAM/tree/master
+
+## <a name="ROSBAG">Individual Rosbags</a>
+
+> **pyLiDAR-SLAM** also support Rosbags, using the python package `rosbag` (see [INSTALLATION](https://github.com/Kitware/pyLiDAR-SLAM/wiki/INSTALLATION) for more details on how to install the rosbag support).
+
+> To use pyLiDAR-SLAM with a rosbag, you need to define the main_topic (*ie* the point cloud topic), the path to the rosbag.
+> Note that ros drivers for different lidars will aggregate the pointcloud differently. 
+> For some LiDAR sensors, the ros-drivers will return the aggregated pointclouds with/without timestamps (corresponding to a full 360 sweep for rotating sensors), or small timestamped packets (as in the public raw data from CARTOGRAPHER used in the introduction). 
+
+> We provide the option to accumulate scans. See below an example of usage:
+
+```
+python3 run.py /
+       dataset=rosbag /
+       dataset.main_topic=<the-main-point-cloud-topic> /
+       dataset.accumulate_scans=<whether-to-accumulate-scans> /
+       dataset.frame_size=<nb-frames-to-accumulate> /  
+       dataset.file_path=<path-to-the-rosbag> 
+           ...
+```
+
+
+> **Note:** This should be considered an experimental feature (as there is still some work to be done to integrate properly)
+
+## <a name="CT_ICP">CT-ICP Datasets</a> 
+
+>In our work [`CT-ICP`](https://github.com/jedeschaud/ct_icp) we made publically available multiple datasets with as convenient PLY file formats. 
+>
+> We make these datasets with **pyLiDAR-SLAM**. Follow the download instructions of the project's main page, and to use CT-ICP with pyLiDAR-SLAM see below:
+
+```
+python3 run.py / 
+   dataset=ct_icp
+   dataset.options.dataset=KITTI_CARLA
+   dataset.options.root_path=<path-to-KITTI_CARLA_ROOT>
+   dataset.train_sequences=[Town01]
+      ...
+```
+> **Note:** You need to install `pyct_icp` to run this module. See [INSTALLATION](https://github.com/Kitware/pyLiDAR-SLAM/wiki/INSTALLATION) for more details.
+
