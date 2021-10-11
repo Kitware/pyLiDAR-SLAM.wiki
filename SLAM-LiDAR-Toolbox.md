@@ -170,6 +170,7 @@ python run.py +device=cuda:0 +num_workers=4 dataset=kitti slam/initialization=Po
 > With our work [CT-ICP](https://arxiv.org/abs/2109.12979) we introduced a Loop Closure procedure based on elevation image registration.
 > See our paper for more details on the method.
 >
+![LoopClosure](data/loop_closure.png)
 
 > The loop closure is available with the option `slam/loop_closure=elevation_image`.
 >
