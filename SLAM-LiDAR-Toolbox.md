@@ -167,7 +167,20 @@ python run.py +device=cuda:0 +num_workers=4 dataset=kitti slam/initialization=Po
 > **Note:** CT-ICP comes with a lot of parameters. You can change individual parameters on the configuration (see all available parameters in the project's binding code at [pyct_icp.cpp](https://github.com/jedeschaud/ct_icp/blob/master/src/binding/pyct_icp/pyct_icp.cpp))
 
 # Loop Closure 
+> With our work [CT-ICP](https://arxiv.org/abs/2109.12979) we introduced a Loop Closure procedure based on elevation image registration.
+> See our paper for more details on the method.
+>
+
+> The loop closure is available with the option `slam/loop_closure=elevation_image`.
+>
+> See [loop_closure.py](https://github.com/Kitware/pyLiDAR-SLAM/blob/CT_ICP/slam/loop_closure.py) for more details.
 
 # Backend
+>
+> We implement a simple Pose Graph based Backend, using g2opy (see [INSTALLATION](https://github.com/Kitware/pyLiDAR-SLAM/wiki/INSTALLATION) for more details on how to install the dependency.
+>
+> Use the option `slam/backend=graph_slam` to select the backend
+>
+> **Note:** This will only have any effect if the loop closure is activated (in order to add loop closure constraints).
 
 
