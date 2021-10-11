@@ -65,6 +65,13 @@ datasets.
 > [`GraphSLAM`](https://github.com/Kitware/pyLiDAR-SLAM/blob/CT_ICP/slam/backend.py): A basic PoseGraph which can integrate Loop Closure and Absolute (e.g. GPS constraints) to globally optimize the Trajectory. (Config `slam/backend=graph_slam`).
 
 ### Rosbag
+> **pyLiDAR-SLAM** supports the reading of individual rosbags (though this naturally produces an overhead with respect to pure ROS application).
+>
+> `pip install --extra-index-url https://rospypi.github.io/simple/ rosbag`
+>#### Modules depending on this dependency:
+> [`RosbagDataset`](https://github.com/Kitware/pyLiDAR-SLAM/blob/master/slam/dataset/rosbag_dataset.py): The Dataset to read Rosbag files 
+(Config `dataset=rosbag`).
+
 
 ### OpenCV
 
